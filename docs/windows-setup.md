@@ -1,5 +1,7 @@
 # Windows laptop setup (Phase 0 checklist — NOT yet tested on the real laptop)
 
+Assumption: treat the laptop as the lowest-spec case (4 GB RAM, weak CPU). Prefer the lightest option at each choice; SQLite becomes the likely database.
+
 Goal: the app runs as a Windows service on the warehouse laptop (4 GB RAM, no Docker), starts by itself after a power cut, and is reached from the Mac through Radmin VPN.
 
 ## Decisions to verify on the real laptop
@@ -9,8 +11,8 @@ Goal: the app runs as a Windows service on the warehouse laptop (4 GB RAM, no Do
 - [ ] Node is NOT needed on the laptop: front-end assets are built on the Mac (`npm run build`) and shipped in the release zip.
 - [ ] Scheduler: `php artisan schedule:work` as a second service (not Task Scheduler/cron).
 - [ ] Windows power settings: never sleep, auto-restart after power loss (BIOS "AC power recovery = On"), Radmin starts with Windows.
-- [ ] Scanner (USB, keyboard wedge): confirm it sends Enter after each scan, and that numeric barcodes survive the Arabic keyboard layout.
-- [ ] Printer Honeywell PC24d on USB: print one 50x30 mm test label from the browser using the standard Windows driver.
+- [x] Scanner (USB, keyboard wedge): confirmed by the owner — types digits and presses Enter (same as on Sahl). Still check numeric barcodes under the Arabic layout.
+- [ ] Printer Honeywell PC42d on USB: print one 50x30 mm test label from the browser using the standard Windows driver.
 - [ ] Nightly backup lands off the laptop; one restore test on another machine.
 
 ## Exit criteria for Phase 0
